@@ -65,7 +65,7 @@ export function AboutSection() {
               <span className="text-[#3b82f6] font-bold">+12 heures économisées</span> chaque semaine par community manager sur la gestion quotidienne.
             </p>
 
-            <div className="about-footer-actions flex gap-4">
+            <div className="about-footer-actions flex flex-wrap gap-4">
               <Link href="#services" className="btn-pill btn-accent px-6 py-3 text-sm font-semibold">
                 <span>Explorer la Plateforme</span>
                 <span className="btn-circle-icon w-5 h-5 text-[10px]">
@@ -91,7 +91,7 @@ export function AboutSection() {
           <div className="partner-strip-divider flex items-center gap-4 border-t border-white/10 pt-8">
             <span className="text-xs font-bold uppercase tracking-wider text-[#9fa4b8]">INTÉGRATIONS NATIVES &amp; PARTENAIRES</span>
           </div>
-          <div className="partner-logos-row flex justify-center gap-6 mt-6">
+          <div className="partner-logos-row flex flex-wrap justify-center gap-6 mt-6">
             {["INSTAGRAM", "TIKTOK PRO", "LINKEDIN", "YOUTUBE", "X / THREADS"].map((p, i) => (
               <div key={i} className={`partner-logo px-4 py-2 rounded-lg border border-white/10 text-xs font-medium uppercase tracking-wider ${i === 1 ? "active bg-[#3b82f6]/10 text-[#3b82f6]" : "text-[#9fa4b8] hover:text-[#3b82f6] hover:border-[#3b82f6]/50 transition-colors"}`}>
                 {p}

@@ -21,7 +21,7 @@ export function ProjectsSection() {
             <span className="section-eyebrow inline-block mb-3 text-xs font-bold uppercase tracking-wider text-[#3b82f6]">ÉTUDES DE CAS</span>
             <h2 className="section-heading text-3xl lg:text-4xl font-bold text-white">Campagnes Propulsées par Vayonis</h2>
           </div>
-          <div className="project-filters flex gap-2">
+          <div className="project-filters flex flex-wrap gap-2">
             {["Tous", "Instagram", "TikTok", "LinkedIn", "YouTube"].map((f) => (
               <button key={f} className="filter-btn px-4 py-2 rounded-lg border border-white/10 text-xs font-medium uppercase tracking-wider text-[#9fa4b8] hover:text-[#3b82f6] hover:border-[#3b82f6]/50 transition-colors">
                 {f}
