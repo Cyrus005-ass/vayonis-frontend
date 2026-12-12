@@ -63,7 +63,7 @@ describe("Page Inscription", () => {
 
   it("affiche le bouton Google", () => {
     render(<InscriptionPage />);
-    expect(hasText(/S'inscrire avec Google/)).toBe(true);
+    expect(hasText(/Continuer avec Google/)).toBe(true);
   });
 
   it("affiche le lien vers la connexion", () => {

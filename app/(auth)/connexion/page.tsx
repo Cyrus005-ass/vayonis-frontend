@@ -47,15 +47,7 @@ export default function ConnexionPage() {
             Connectez-vous pour gérer vos publications et vos performances.
           </p>
 
-          <button type="button" className="btn-google-oauth" onClick={() => {}}>
-            <svg width="18" height="18" viewBox="0 0 24 24">
-              <path fill="#EA4335" d="M12 5c1.6 0 3 .6 4.1 1.6l3.1-3.1C17.3 1.7 14.8 1 12 1 7.4 1 3.5 3.6 1.6 7.4l3.7 2.8C6.2 7.2 8.9 5 12 5z" />
-              <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.7-.2-2.5H12v4.8h6.5c-.3 1.5-1.1 2.8-2.4 3.6l3.7 2.9c2.2-2 3.7-5 3.7-8.8z" />
-              <path fill="#FBBC05" d="M5.3 14.8c-.2-.8-.4-1.6-.4-2.5s.2-1.7.4-2.5L1.6 7C.6 9 0 11.2 0 13.5s.6 4.5 1.6 6.5l3.7-2.8z" />
-              <path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-3l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3.1 0-5.8-2.1-6.7-5l-3.7 2.8C3.5 21.1 7.4 24 12 24z" />
-            </svg>
-            <span>Continuer avec Google</span>
-          </button>
+          <GoogleButton />
 
           <div className="auth-divider"><span>ou avec vos identifiants</span></div>
 
@@ -99,7 +91,6 @@ export default function ConnexionPage() {
             <button type="submit" className="btn-pill btn-accent" style={{ width: "100%", justifyContent: "center", padding: "12px 20px", marginTop: "6px" }} disabled={loading || !email || !password}>
               <span>Se connecter</span>
             </button>
-            <p className="js-form-result form-feedback" style={{ textAlign: "center" }}></p>
           </form>
 
           <p style={{ textAlign: "center", fontSize: "13px", color: "var(--vs-text-muted)", marginTop: "20px" }}>
