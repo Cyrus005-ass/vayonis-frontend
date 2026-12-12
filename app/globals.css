@@ -150,6 +150,8 @@
   --vs-border-subtle: rgba(255, 255, 255, 0.08);
   --vs-container-width: 1140px;
   --vs-shadow-card: 0 12px 30px rgba(0, 0, 0, 0.25);
+  --vs-bg-main-85: rgba(24, 26, 36, 0.85);
+  --vs-bg-main-70: rgba(24, 26, 36, 0.7);
 }
 
 [data-theme="light"] {
@@ -161,6 +163,8 @@
   --vs-text-muted: #5a6078;
   --vs-border-subtle: rgba(20, 23, 34, 0.10);
   --vs-shadow-card: 0 10px 28px rgba(20, 23, 34, 0.08);
+  --vs-bg-main-85: rgba(244, 246, 251, 0.85);
+  --vs-bg-main-70: rgba(244, 246, 251, 0.7);
 }
 
 /* ===== Navbar (design VS) ===== */
@@ -169,7 +173,7 @@
   z-index: 50;
   border-bottom: 1px solid var(--vs-border-subtle);
   padding: 14px 0;
-  background: color-mix(in srgb, var(--vs-bg-main) 85%, transparent);
+  background: var(--vs-bg-main-85);
   backdrop-filter: blur(8px);
 }
 
@@ -577,7 +581,7 @@
   padding: 10px 14px;
   border-radius: 10px;
   border: 1px solid var(--vs-border-subtle);
-  background: color-mix(in srgb, var(--vs-bg-main) 70%, transparent);
+  background: var(--vs-bg-main-70);
   color: var(--vs-text-white);
   font-size: 14px;
   box-sizing: border-box;
