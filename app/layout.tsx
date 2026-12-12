@@ -8,6 +8,8 @@ const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope", displa
 const dmSans = DM_Sans({ subsets: ["latin"], variable: "--font-dm-sans", display: "swap" });
 const spaceGrotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-space-grotesk", display: "swap" });
 
+const themeInitScript = `(function(){try{var t=localStorage.getItem("vayonis-theme");document.documentElement.dataset.theme=(t==="light"||t==="dark")?t:"dark";}catch(e){document.documentElement.dataset.theme="dark";}})();`;
+
 export const metadata: Metadata = {
   title: {
     default: "VAYONIS — Créez. Publiez. Rayonnez.",
@@ -25,6 +27,9 @@ export default function RootLayout({
       lang="fr"
       className={`${outfit.variable} ${manrope.variable} ${dmSans.variable} ${spaceGrotesk.variable}`}
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
       <body>
         <Navbar />
         {children}
