@@ -3,10 +3,10 @@
 import Link from "next/link";
 
 const whyFeatures = [
-  { num: "01", title: "API Officielles Certifiées", desc: "Zéro risque de shadowban grâce aux connexions API partenaires.", accent: false },
+  { num: "01", title: "Connexions officielles", desc: "Connectez vos comptes via les connexions proposées par chaque plateforme.", accent: false },
   { num: "02", title: "Workflow Collaboratif", desc: "Rôles granulaires pour rédacteurs, designers et clients.", accent: false },
-  { num: "03", title: "Prédictions IA Avancées", desc: "Score de viralité estimé avant même la mise en ligne.", accent: true },
-  { num: "04", title: "Support Réactif 24/7", desc: "Accompagnement stratégique par nos experts social media.", accent: false },
+  { num: "03", title: "Suggestions IA", desc: "Des suggestions de créneaux et de formats pour préparer vos publications.", accent: true },
+  { num: "04", title: "Support réactif", desc: "Accompagnement par notre équipe, joignable depuis la plateforme.", accent: false },
 ];
 
 export function WhyChooseSection() {
@@ -17,7 +17,7 @@ export function WhyChooseSection() {
           <div className="why-left">
             <span className="section-eyebrow inline-block mb-3 text-xs font-bold uppercase tracking-wider text-[#3b82f6]">POURQUOI VAYONIS</span>
             <h2 className="section-heading text-3xl lg:text-4xl font-bold text-white mb-4">
-              Gardez le Contrôle Depuis <span className="text-accent text-[#3b82f6]">2021</span><br />
+              Gardez le Contrôle<br />
               Sur Tous Vos Réseaux
             </h2>
             <p className="section-text text-[#9fa4b8] text-lg mb-8 leading-relaxed">
@@ -39,7 +39,9 @@ export function WhyChooseSection() {
 
           <div className="why-right">
             <div className="why-photo-frame relative overflow-hidden rounded-2xl border border-white/10 shadow-2xl h-[400px]">
-              <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=800&q=85" alt="Stratégie Social Media" className="w-full h-full object-cover" />
+              <div aria-hidden className="w-full h-full bg-gradient-to-br from-[#3b82f6]/50 via-[#212432] to-[#11131b] flex items-center justify-center">
+                <span className="text-white/70 text-sm font-medium px-6 text-center">Calendrier, validation et analytics au même endroit</span>
+              </div>
             </div>
           </div>
         </div>

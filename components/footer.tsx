@@ -15,22 +15,14 @@ export default function Footer() {
             La plateforme SaaS nouvelle génération pour planifier, analyser et scaler votre présence sur tous les réseaux sociaux.
           </p>
           <ul className="footer-contact-list space-y-1 text-sm text-[#9fa4b8] mb-6">
-            <li>📞 +33 1 86 95 42 10</li>
             <li>✉️ contact@vayonis.io</li>
           </ul>
-          <div className="footer-socials flex gap-3">
-            {["X", "in", "ig", "yt"].map((s) => (
-              <a key={s} href="#" className={`w-8 h-8 rounded-lg flex items-center justify-center border border-white/10 text-xs font-bold transition-colors ${s === "in" ? "active border-[#3b82f6] text-[#3b82f6]" : "text-[#9fa4b8] hover:text-[#3b82f6] hover:border-[#3b82f6]/50"}`}>
-                {s}
-              </a>
-            ))}
-          </div>
         </div>
 
         <div className="footer-col lg:col-span-1">
           <h4 className="text-white font-bold text-sm uppercase tracking-wider mb-4">Plateforme</h4>
           <ul className="footer-links space-y-2">
-            {["Calendrier Éditorial", "Analytics & KPIs IA", "Studio Copywriting IA", "Tarifs & Plans", "Avis Clients"].map((item) => (
+            {["Calendrier Éditorial", "Analytics & KPIs IA", "Studio Copywriting IA", "Avis Clients"].map((item) => (
               <li key={item}><Link href="#services" className="text-[#9fa4b8] text-sm hover:text-white transition-colors">{item}</Link></li>
             ))}
           </ul>
@@ -49,11 +41,11 @@ export default function Footer() {
           <h4 className="text-white font-bold text-sm uppercase tracking-wider mb-4">Articles Récents</h4>
           <div className="space-y-4">
             {[
-              { date: "14 Nov 2026", title: "Algorithme Instagram 2026 : Guide Carrousels", img: "https://images.unsplash.com/photo-1611162616305-c69b3fa7fbe0?auto=format&fit=crop&w=120&q=80" },
-              { date: "09 Nov 2026", title: "7 KPIs Indispensables Pour Vos Clients", img: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=120&q=80" },
+              { date: "14 Nov 2026", title: "Algorithme Instagram : Guide des carrousels" },
+              { date: "09 Nov 2026", title: "Les KPIs indispensables pour vos clients" },
             ].map((p, i) => (
               <div key={i} className="footer-post flex items-start gap-3">
-                <img src={p.img} alt="Post" className="w-12 h-12 rounded-lg object-cover" />
+                <div aria-hidden className="w-12 h-12 rounded-lg bg-gradient-to-br from-[#3b82f6]/50 via-[#212432] to-[#11131b] border border-white/10 flex-shrink-0" />
                 <div>
                   <span className="text-xs text-[#9fa4b8] block">{p.date}</span>
                   <Link href="#blog" className="text-sm text-[#9fa4b8] hover:text-white transition-colors">{p.title}</Link>
@@ -69,15 +61,18 @@ export default function Footer() {
       <div className="footer-bottom py-6 border-t border-white/10">
         <div className="container footer-bottom-inner px-6 max-w-[1140px] mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
           <p className="text-xs text-[#6b7280]">Copyright © 2026 VAYONIS. Tous droits réservés.</p>
-          <div className="footer-legal flex gap-4">
+          <div className="footer-legal flex flex-wrap gap-4">
             {[
-              { label: "Confidentialité", href: "#" },
-              { label: "CGU", href: "#" },
-              { label: "Mentions légales", href: "#" },
-              { label: "Suppression des données", href: "#" },
-              { label: "Cookies", href: "#" },
+              { label: "Confidentialité", href: "/politique-confidentialite" },
+              { label: "CGU", href: "/conditions-utilisation" },
+              { label: "Mentions légales", href: "/mentions-legales" },
+              { label: "Suppression des données", href: "/suppression-donnees" },
+              { label: "Cookies", href: "/cookies" },
             ].map((item, i) => (
-              <a key={i} href={item.href} className="text-xs text-[#6b7280] hover:text-white transition-colors">{item.label}{i < 4 ? " ·" : null}</a>
+              <span key={i} className="flex items-center gap-4">
+                <Link href={item.href} className="text-xs text-[#6b7280] hover:text-white transition-colors">{item.label}</Link>
+                {i < 4 ? <span className="text-xs text-[#6b7280]">·</span> : null}
+              </span>
             ))}
           </div>
         </div>

@@ -10,7 +10,7 @@ export function NewsletterSection() {
           <div className="newsletter-text text-center lg:text-left">
             <span className="section-eyebrow dark-eyebrow inline-block mb-3 text-xs font-bold uppercase tracking-wider text-[#3b82f6]">NEWSLETTER HEBDO</span>
             <h3 className="text-2xl font-bold text-white mb-3">Recevez Nos Playbooks Social Media &amp; Nouveautés IA</h3>
-            <p className="text-[#9fa4b8] text-sm">Rejoignez +18 000 community managers et créateurs chaque mardi matin.</p>
+            <p className="text-[#9fa4b8] text-sm">Des conseils social media et nos nouveautés, chaque mardi matin.</p>
           </div>
           <form className="newsletter-form flex flex-col sm:flex-row gap-3 w-full sm:w-auto max-w-[400px]" onSubmit={(e) => e.preventDefault()}>
             <input type="email" placeholder="Votre adresse email professionnelle..." required className="flex-1 px-5 py-3 rounded-xl border border-white/20 bg-[#212432]/50 text-white placeholder-[#9fa4b8] focus:outline-none focus:border-[#3b82f6]" />
@@ -30,14 +30,12 @@ export function NewsletterSection() {
             <span className="section-eyebrow inline-block mb-3 text-xs font-bold uppercase tracking-wider text-[#3b82f6]">CONTACTEZ-NOUS</span>
             <h2 className="section-heading text-3xl lg:text-4xl font-bold text-white mb-4">Parlons de Votre Stratégie Digitale</h2>
             <p className="section-text text-[#9fa4b8] text-lg mb-8 leading-relaxed">
-              Une question sur nos offres Agence, une démo personnalisée ou une intégration API sur mesure ? Notre équipe vous répond sous 2 heures.
+              Une question sur nos offres, une démo personnalisée ou une intégration sur mesure ? Notre équipe vous répondra dès que possible.
             </p>
 
             <div className="contact-cards-list space-y-4">
               {[
-                { icon: "📍", title: "Siège & Studio", text: "48 Avenue de l'Innovation, 75008 Paris" },
                 { icon: "✉️", title: "Email Direct", text: "contact@vayonis.io" },
-                { icon: "📞", title: "Assistance Commerciale", text: "+33 1 86 95 42 10" },
               ].map((c, i) => (
                 <div key={i} className="contact-mini-card flex items-start gap-3 p-4 rounded-2xl border border-white/10 bg-[#212432]/30">
                   <span className="contact-badge text-lg flex-shrink-0">{c.icon}</span>
@@ -59,10 +57,10 @@ export function NewsletterSection() {
             <div className="form-row-2 grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
               <input type="text" placeholder="Entreprise / Compte @handle" className="w-full px-4 py-3 rounded-xl border border-white/20 bg-[#212432]/50 text-white placeholder-[#9fa4b8] focus:outline-none focus:border-[#3b82f6]" />
               <select className="w-full px-4 py-3 rounded-xl border border-white/20 bg-[#212432]/50 text-white placeholder-[#9fa4b8] focus:outline-none focus:border-[#3b82f6]">
-                <option value="pro">Forfait Pro (49€/mois)</option>
-                <option value="starter">Forfait Créateur (19€/mois)</option>
-                <option value="agency">Forfait Agence (119€/mois)</option>
-                <option value="demo">Demande de Démo Live</option>
+                <option value="other">Question sur les offres</option>
+                <option value="demo">Demande de démonstration</option>
+                <option value="agency">Je représente une agence</option>
+                <option value="creator">Je suis créateur</option>
               </select>
             </div>
             <textarea rows={4} placeholder="Décrivez vos objectifs social media..." required className="w-full px-4 py-3 rounded-xl border border-white/20 bg-[#212432]/50 text-white placeholder-[#9fa4b8] focus:outline-none focus:border-[#3b82f6] mb-4" />

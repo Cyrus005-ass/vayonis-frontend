@@ -15,12 +15,14 @@ export default function AboutPage() {
         <div className="about-grid grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
           <div className="about-media relative">
             <div className="about-photo-frame relative overflow-hidden rounded-3xl border border-white/10 shadow-2xl h-[500px]">
-              <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1000&q=85" alt="Équipe Social Media Vayonis" className="w-full h-full object-cover" />
+              <div aria-hidden className="w-full h-full bg-gradient-to-br from-[#3b82f6]/50 via-[#212432] to-[#11131b] flex items-center justify-center">
+                <span className="text-white/70 text-sm font-medium px-6 text-center">Votre calendrier éditorial, vos comptes, vos rapports</span>
+              </div>
             </div>
             <div className="experience-stamp absolute -bottom-8 -left-8 flex items-center gap-3 bg-[#212432] border border-white/20 px-5 py-4 rounded-2xl backdrop-blur-md shadow-xl z-10">
               <div className="stamp-inner text-center">
-                <span className="stamp-years block text-3xl font-bold text-[#3b82f6]">99.9%</span>
-                <span className="stamp-text block text-xs font-medium text-[#9fa4b8]">UPTIME &amp;<br />PRÉCISION IA</span>
+                <span className="stamp-years block text-3xl font-bold text-[#3b82f6]">IA</span>
+                <span className="stamp-text block text-xs font-medium text-[#9fa4b8]">SUGGESTIONS<br />DE CRÉNEAUX</span>
               </div>
             </div>
           </div>
@@ -58,7 +60,7 @@ export default function AboutPage() {
                 </div>
                 <div>
                   <h3 className="text-white font-bold text-lg mb-2">Détection IA des créneaux</h3>
-                  <p className="text-[#9fa4b8] text-sm leading-relaxed">Notre moteur IA analyse l'activité de votre audience pour publier au moment où l'engagement est maximal.</p>
+                  <p className="text-[#9fa4b8] text-sm leading-relaxed">Notre moteur IA analyse l'activité de votre audience pour vous proposer des créneaux adaptés à vos publications.</p>
                 </div>
               </div>
               <div className="flex items-start gap-4">
@@ -74,11 +76,10 @@ export default function AboutPage() {
 
             <div className="mt-12 pt-8 border-t border-white/10">
               <div className="founder-badge-card flex items-start gap-4">
-                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=160&q=80" alt="Clara Vance, Head of Product" className="w-16 h-16 rounded-full object-cover shadow-lg" />
                 <div>
-                  <strong className="text-white font-semibold text-lg">Clara Vance</strong>
-                  <span className="text-[#3b82f6] font-medium text-sm block">Head of Product</span>
-                  <p className="text-[#9fa4b8] text-sm mt-2 leading-relaxed">« Nous avons construit Vayonis pour que chaque créateur puisse se concentrer sur son contenu, pas sur la logistique de publication. »</p>
+                  <strong className="text-white font-semibold text-lg">L'équipe Vayonis</strong>
+                  <span className="text-[#3b82f6] font-medium text-sm block">Produit &amp; Ingénierie</span>
+                  <p className="text-[#9fa4b8] text-sm mt-2 leading-relaxed">Nous avons construit Vayonis pour que chaque créateur puisse se concentrer sur son contenu, pas sur la logistique de publication.</p>
                 </div>
               </div>
             </div>
@@ -90,7 +91,7 @@ export default function AboutPage() {
             <span className="text-xs font-bold uppercase tracking-wider text-[#9fa4b8]">INTÉGRATIONS NATIVES &amp; PARTENAIRES</span>
           </div>
           <div className="partner-logos-row flex justify-center gap-8 flex-wrap">
-            {["INSTAGRAM", "TIKTOK PRO", "LINKEDIN", "YOUTUBE", "X / THREADS", "FACEBOOK"].map((p, i) => (
+            {["INSTAGRAM", "TIKTOK", "LINKEDIN", "YOUTUBE", "X", "FACEBOOK"].map((p, i) => (
               <div key={i} className={`partner-logo px-6 py-3 rounded-2xl border border-white/10 text-sm font-medium uppercase tracking-wider ${i === 1 ? "active bg-[#3b82f6]/10 text-[#3b82f6] border-[#3b82f6]/30" : "text-[#9fa4b8] hover:text-[#3b82f6] hover:border-[#3b82f6]/50 transition-colors"}`}>
                 {p}
               </div>

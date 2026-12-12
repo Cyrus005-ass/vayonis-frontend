@@ -3,9 +3,9 @@
 import Link from "next/link";
 
 const posts = [
-  { date: "14 Nov 2026", author: "Équipe Vayonis", title: "Algorithme Instagram 2026 : Comment Maximiser la Portée des Carrousels", desc: "Analyse de 500 000 publications : les formats hybrides audio + carrousel génèrent +64% d'enregistrements.", tag: "Instagram", img: "https://images.unsplash.com/photo-1611162616305-c69b3fa7fbe0?auto=format&fit=crop&w=600&q=80", order: "text-first" },
-  { date: "09 Nov 2026", author: "Inès Laurent", title: "Les 7 KPIs Indispensables Pour Prouver le ROI de Vos Campagnes Clients", desc: "Dépassez les likes : mesurez le taux de conversion assistée, la vélocité de partage et le coût par engagement.", tag: "Analytics", img: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80", order: "image-first" },
-  { date: "02 Nov 2026", author: "Lucas Moreau", title: "Automatiser Sans Déshumaniser : Le Guide IA du Community Manager", desc: "Comment combiner planification intelligente et interactions authentiques en temps réel avec votre communauté.", tag: "IA & Workflow", img: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=600&q=80", order: "text-first" },
+  { date: "14 Nov 2026", author: "Équipe Vayonis", title: "Algorithme Instagram : Comment Maximiser la Portée des Carrousels", desc: "Formats hybrides, rythme de publication et signaux d'engagement : les leviers à suivre pour vos carrousels.", tag: "Instagram", order: "text-first" },
+  { date: "09 Nov 2026", author: "Équipe Vayonis", title: "Mesurer l'Impact de Vos Campagnes Clients", desc: "Dépassez les likes : mesurez le taux de conversion assistée, la vélocité de partage et le coût par engagement.", tag: "Analytics", order: "image-first" },
+  { date: "02 Nov 2026", author: "Équipe Vayonis", title: "Automatiser Sans Déshumaniser : Le Guide IA du Community Manager", desc: "Comment combiner planification intelligente et interactions authentiques en temps réel avec votre communauté.", tag: "IA & Workflow", order: "text-first" },
 ];
 
 export function BlogSection() {
@@ -23,7 +23,7 @@ export function BlogSection() {
               {post.order === "image-first" ? (
                 <>
                   <div className="blog-img-box h-48 overflow-hidden">
-                    <img src={post.img} alt={post.title} className="w-full h-full object-cover" />
+                    <div aria-hidden className="blog-img-box h-48 overflow-hidden bg-gradient-to-br from-[#3b82f6]/50 via-[#212432] to-[#11131b]" />
                   </div>
                   <div className="blog-text-box p-6 flex flex-col">
                     <div className="blog-meta flex gap-2 text-xs text-[#9fa4b8] mb-3">
@@ -33,7 +33,7 @@ export function BlogSection() {
                     <p className="text-[#c7ccd8] text-sm mb-4 leading-relaxed">{post.desc}</p>
                     <div className="blog-card-bottom flex items-center justify-between mt-auto">
                       <span className="blog-tag inline-block px-2 py-1 rounded text-xs font-bold text-[#3b82f6] border border-[#3b82f6]/20">{post.tag}</span>
-                      <Link href="#" className="blog-read-btn text-xs font-bold text-[#3b82f6] underline-offset-2 hover:underline">Lire l'article →</Link>
+                      <Link href="/blog" className="blog-read-btn text-xs font-bold text-[#3b82f6] underline-offset-2 hover:underline">Lire l'article →</Link>
                     </div>
                   </div>
                 </>
@@ -47,11 +47,11 @@ export function BlogSection() {
                     <p className="text-[#c7ccd8] text-sm mb-4 leading-relaxed">{post.desc}</p>
                     <div className="blog-card-bottom flex items-center justify-between mt-auto">
                       <span className="blog-tag inline-block px-2 py-1 rounded text-xs font-bold text-[#3b82f6] border border-[#3b82f6]/20">{post.tag}</span>
-                      <Link href="#" className="blog-read-btn text-xs font-bold text-[#3b82f6] underline-offset-2 hover:underline">Lire l'article →</Link>
+                      <Link href="/blog" className="blog-read-btn text-xs font-bold text-[#3b82f6] underline-offset-2 hover:underline">Lire l'article →</Link>
                     </div>
                   </div>
                   <div className="blog-img-box h-48 overflow-hidden">
-                    <img src={post.img} alt={post.title} className="w-full h-full object-cover" />
+                    <div aria-hidden className="blog-img-box h-48 overflow-hidden bg-gradient-to-br from-[#3b82f6]/50 via-[#212432] to-[#11131b]" />
                   </div>
                 </>
               )}
@@ -60,7 +60,7 @@ export function BlogSection() {
         </div>
 
         <div className="section-cta-center mt-12">
-          <Link href="#blog" className="btn-pill btn-accent inline-flex items-center gap-3 px-8 py-4 text-sm font-semibold">
+          <Link href="/blog" className="btn-pill btn-accent inline-flex items-center gap-3 px-8 py-4 text-sm font-semibold">
             <span>Tous Nos Articles</span>
             <span className="btn-circle-icon w-5 h-5 text-[10px]">
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">

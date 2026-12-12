@@ -9,7 +9,6 @@ import { TeamSection } from "@/components/sections/team";
 import { CtaBannerSection } from "@/components/sections/cta-banner";
 import { ProjectsSection } from "@/components/sections/projects";
 import { MetricsSection } from "@/components/sections/metrics";
-import { PricingSection } from "@/components/sections/pricing";
 import { TestimonialsSection } from "@/components/sections/testimonials";
 import { BlogSection } from "@/components/sections/blog";
 import { NewsletterSection } from "@/components/sections/newsletter";
@@ -28,7 +27,6 @@ export default function Home() {
         <CtaBannerSection />
         <ProjectsSection />
         <MetricsSection />
-        <PricingSection />
         <TestimonialsSection />
         <BlogSection />
         <NewsletterSection />

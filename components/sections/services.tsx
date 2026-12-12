@@ -8,7 +8,6 @@ const services = [
     title: "Calendrier Éditorial",
     desc: "Programmez Reels, Shorts, Carrousels et Threads sur une grille visuelle glisser-déposer.",
     items: ["Aperçu natif avant publication", "Recyclage automatique des top posts", "Validation client en un lien"],
-    img: "https://images.unsplash.com/photo-1611162616305-c69b3fa7fbe0?auto=format&fit=crop&w=600&q=80",
     icon: <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" strokeWidth="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg>,
     featured: false,
   },
@@ -17,7 +16,6 @@ const services = [
     title: "Analytics & KPIs IA",
     desc: "Suivez l'évolution de vos abonnés, le taux d'engagement réel et le ROI de chaque campagne.",
     items: ["Tableaux de bord multi-comptes", "Benchmark concurrentiel en direct", "Rapports marque blanche automatisés"],
-    img: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80",
     icon: <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" strokeWidth="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>,
     featured: true,
   },
@@ -26,7 +24,6 @@ const services = [
     title: "Studio Copywriting IA",
     desc: "Générez des hooks viraux, hashtags ciblés et scripts vidéo adaptés à votre ton de marque.",
     items: ["Générateur de hooks TikTok & Reels", "Boîte de réception sociale unifiée", "Bibliothèque média cloud partagée"],
-    img: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=600&q=80",
     icon: <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" strokeWidth="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>,
     featured: false,
   },
@@ -45,7 +42,7 @@ export function ServicesSection() {
           {services.map((s) => (
             <article key={s.num} className={`service-card group relative rounded-3xl overflow-hidden border border-white/10 bg-[#212432]/30 backdrop-blur-sm ${s.featured ? "featured-accent border-[#3b82f6]/30 shadow-[0_0_40px_rgba(59,130,246,0.2)]" : ""}`}>
               <div className="service-img-wrap relative h-48 overflow-hidden">
-                <img src={s.img} alt={s.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                <div aria-hidden className="w-full h-full bg-gradient-to-br from-[#3b82f6]/50 via-[#212432] to-[#11131b]" />
                 <span className={`service-corner-icon absolute top-4 right-4 w-8 h-8 rounded-lg flex items-center justify-center bg-white/10 text-white ${s.featured ? "dark bg-[#3b82f6]" : ""}`}>
                   {s.icon}
                 </span>
@@ -63,7 +60,7 @@ export function ServicesSection() {
                 </ul>
                 <div className="service-card-footer flex items-center justify-between">
                   <span className="service-num text-xs font-bold text-[#3b82f6]">{s.num}</span>
-                  <Link href="#services" className="service-arrow-link text-[#3b82f6] font-bold text-xs">→</Link>
+                  <Link href="/services" className="service-arrow-link text-[#3b82f6] font-bold text-xs">→</Link>
                 </div>
               </div>
             </article>
@@ -71,7 +68,7 @@ export function ServicesSection() {
         </div>
 
         <div className="section-cta-center mt-12">
-          <Link href="#services" className="btn-pill btn-accent inline-flex items-center gap-3 px-8 py-4 text-sm font-semibold">
+          <Link href="/services" className="btn-pill btn-accent inline-flex items-center gap-3 px-8 py-4 text-sm font-semibold">
             <span>Voir Toutes les Fonctionnalités</span>
             <span className="btn-circle-icon w-5 h-5 text-[10px]">
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">

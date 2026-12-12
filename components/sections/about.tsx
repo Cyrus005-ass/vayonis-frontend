@@ -9,12 +9,14 @@ export function AboutSection() {
         <div className="about-grid grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
           <div className="about-media relative">
             <div className="about-photo-frame relative overflow-hidden rounded-2xl border border-white/10 shadow-2xl">
-              <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=85" alt="Équipe Social Media Vayonis" className="w-full h-auto block" />
+              <div aria-hidden className="w-full aspect-[4/3] bg-gradient-to-br from-[#3b82f6]/50 via-[#212432] to-[#11131b] flex items-center justify-center">
+                <span className="text-white/70 text-sm font-medium px-6 text-center">Votre calendrier éditorial, vos comptes, vos rapports</span>
+              </div>
             </div>
             <div className="experience-stamp absolute -bottom-6 -left-6 flex items-center gap-2 bg-white/10 border border-white/20 px-4 py-3 rounded-2xl backdrop-blur-md">
               <div className="stamp-inner text-center">
-                <span className="stamp-years block text-2xl font-bold text-[#3b82f6]">99.9%</span>
-                <span className="stamp-text block text-xs text-[#9fa4b8]">UPTIME &amp; PRÉCISION IA</span>
+                <span className="stamp-years block text-2xl font-bold text-[#3b82f6]">IA</span>
+                <span className="stamp-text block text-xs text-[#9fa4b8]">SUGGESTIONS<br />DE CRÉNEAUX</span>
               </div>
             </div>
           </div>
@@ -52,17 +54,10 @@ export function AboutSection() {
                 </li>
               </ul>
 
-              <div className="founder-badge-card mt-6 flex items-start gap-3">
-                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80" alt="Directrice Produit" className="w-12 h-12 rounded-full object-cover" />
-                <div>
-                  <strong className="text-white font-semibold">Clara Vance</strong>
-                  <span className="text-xs text-[#9fa4b8] block">Head of Product</span>
-                </div>
-              </div>
             </div>
 
             <p className="about-highlight-note flex items-center gap-2 text-[#9fa4b8] text-sm mb-8">
-              <span className="text-[#3b82f6] font-bold">+12 heures économisées</span> chaque semaine par community manager sur la gestion quotidienne.
+              <span className="text-[#3b82f6] font-bold">Un espace unique</span> pour planifier, valider et suivre vos contenus.
             </p>
 
             <div className="about-footer-actions flex flex-wrap gap-4">
@@ -79,7 +74,7 @@ export function AboutSection() {
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
                 </span>
                 <div>
-                  <small className="text-[#9fa4b8] block">Support Dédié 24/7</small>
+                  <small className="text-[#9fa4b8] block">Une question ?</small>
                   <strong className="text-white text-sm">hello@vayonis.io</strong>
                 </div>
               </div>
@@ -92,7 +87,7 @@ export function AboutSection() {
             <span className="text-xs font-bold uppercase tracking-wider text-[#9fa4b8]">INTÉGRATIONS NATIVES &amp; PARTENAIRES</span>
           </div>
           <div className="partner-logos-row flex flex-wrap justify-center gap-6 mt-6">
-            {["INSTAGRAM", "TIKTOK PRO", "LINKEDIN", "YOUTUBE", "X / THREADS"].map((p, i) => (
+            {["INSTAGRAM", "TIKTOK", "LINKEDIN", "YOUTUBE", "X"].map((p, i) => (
               <div key={i} className={`partner-logo px-4 py-2 rounded-lg border border-white/10 text-xs font-medium uppercase tracking-wider ${i === 1 ? "active bg-[#3b82f6]/10 text-[#3b82f6]" : "text-[#9fa4b8] hover:text-[#3b82f6] hover:border-[#3b82f6]/50 transition-colors"}`}>
                 {p}
               </div>

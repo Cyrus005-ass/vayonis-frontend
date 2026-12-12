@@ -20,7 +20,7 @@ export default function PolitiqueConfidentialitePage() {
             <section>
               <h2 className="text-xl font-bold text-white mb-3">1. Responsable de traitement</h2>
               <p className="text-[#9fa4b8] text-sm leading-relaxed">
-                La société VAYONIS, dont le siège est situé 48 Avenue de l'Innovation, 75008 Paris, est responsable du traitement de vos données personnelles collectées sur le site et la plateforme vayonis.io.
+                La société VAYONIS est responsable du traitement de vos données personnelles collectées sur le site et la plateforme vayonis.io. Les informations relatives au siège social seront publiées dès leur confirmation définitive.
               </p>
             </section>
 

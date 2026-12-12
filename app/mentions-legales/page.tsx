@@ -20,14 +20,14 @@ export default function MentionsLegalesPage() {
             <section>
               <h2 className="text-xl font-bold text-white mb-3">1. Éditeur du site</h2>
               <p className="text-[#9fa4b8] text-sm leading-relaxed">
-                Le site vayonis.io est édité par la société VAYONIS, immatriculée au RCS de Paris sous le numéro 987 654 321, dont le siège social est situé 48 Avenue de l'Innovation, 75008 Paris.
+                Le site vayonis.io est édité par la société VAYONIS. Les informations relatives à l'immatriculation et au siège social seront publiées dès leur confirmation définitive.
               </p>
             </section>
 
             <section>
               <h2 className="text-xl font-bold text-white mb-3">2. Directeur de publication</h2>
               <p className="text-[#9fa4b8] text-sm leading-relaxed">
-                Le directeur de publication est Clara Vance, en qualité de Head of Product.
+                La direction de la publication est assurée par VAYONIS.
               </p>
             </section>
 
@@ -41,8 +41,7 @@ export default function MentionsLegalesPage() {
             <section>
               <h2 className="text-xl font-bold text-white mb-3">4. Contact</h2>
               <p className="text-[#9fa4b8] text-sm leading-relaxed">
-                Email : <a href="mailto:contact@vayonis.io" className="text-[#3b82f6] hover:underline">contact@vayonis.io</a><br />
-                Téléphone : +33 1 86 95 42 10
+                Email : <a href="mailto:contact@vayonis.io" className="text-[#3b82f6] hover:underline">contact@vayonis.io</a>
               </p>
             </section>
 
@@ -63,7 +62,7 @@ export default function MentionsLegalesPage() {
             <section>
               <h2 className="text-xl font-bold text-white mb-3">7. Droit applicable</h2>
               <p className="text-[#9fa4b8] text-sm leading-relaxed">
-                Les présentes mentions légales sont régies par le droit français. En cas de litige, et après tentative de recherche d'une solution amiable, les tribunaux de Paris sont seuls compétents.
+                Les présentes mentions légales sont régies par le droit français. En cas de litige, et après tentative de recherche d'une solution amiable, les juridictions compétentes sont seules compétentes.
               </p>
             </section>
           </div>

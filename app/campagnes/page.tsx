@@ -3,13 +3,13 @@
 import Link from "next/link";
 
 const projects = [
-  { category: "Instagram", title: "+320K Abonnés en 60 Jours", desc: "Campagne Reels Mode pour une marque de prêt-à-porter.", img: "https://images.unsplash.com/photo-1611162616475-46b635cb6868?auto=format&fit=crop&w=800&q=80", featured: false },
-  { category: "LinkedIn", title: "Stratégie Personal Branding CEO", desc: "Positionnement et croissance d'un dirigeant sur LinkedIn.", img: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80", featured: false },
-  { category: "TikTok", title: "4.8M Vues Organiques", desc: "Stratégie de contenu viral pour un créateur tech.", img: "https://images.unsplash.com/photo-1598550476439-6847785fcea6?auto=format&fit=crop&w=800&q=80", featured: false },
-  { category: "Instagram", title: "Lancement Agence Pulse", desc: "Lancement multi-réseaux d'une nouvelle agence digitale.", img: "https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=800&q=80", featured: true },
-  { category: "YouTube", title: "Taux de Rétention 78%", desc: "Optimisation de la rétention sur YouTube Shorts.", img: "https://images.unsplash.com/photo-1536240478700-b869070f9279?auto=format&fit=crop&w=800&q=80", featured: false },
-  { category: "TikTok", title: "Programme Ambassadeurs 2026", desc: "Déploiement d'un programme d'ambassadeurs à grande échelle.", img: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80", featured: false },
-  { category: "YouTube", title: "Gestion de 120 Comptes Internationaux", desc: "Suivi et publication pour une entreprise mondiale.", img: "https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=1000&q=80", featured: false },
+  { category: "Instagram", title: "Carrousels & Reels planifiés", desc: "Préparez vos posts et reels Instagram depuis votre calendrier éditorial.", featured: false },
+  { category: "LinkedIn", title: "Publications professionnelles", desc: "Soignez votre présence LinkedIn avec des contenus programmés à l'avance.", featured: false },
+  { category: "TikTok", title: "Vidéos courtes programmées", desc: "Planifiez vos vidéos TikTok et gardez le rythme de publication.", featured: false },
+  { category: "Instagram", title: "Un calendrier pour tous vos comptes", desc: "Centralisez vos publications multi-réseaux dans un seul espace.", featured: true },
+  { category: "YouTube", title: "Shorts & vidéos longues", desc: "Préparez vos Shorts et vos vidéos YouTube depuis le même outil.", featured: false },
+  { category: "TikTok", title: "Séries de contenus courts", desc: "Organisez vos séries TikTok et leurs déclinaisons par réseau.", featured: false },
+  { category: "YouTube", title: "Suivi de comptes multiples", desc: "Gardez une vue d'ensemble sur vos comptes et leurs performances.", featured: false },
 ];
 
 export default function CampagnesPage() {
@@ -19,17 +19,17 @@ export default function CampagnesPage() {
         <nav className="flex gap-4 mb-12 text-sm text-[#9fa4b8]">
           <Link href="/" className="hover:text-white transition-colors">Accueil</Link>
           <span>/</span>
-          <span className="text-white">Études de cas</span>
+          <span className="text-white">Cas d’usage</span>
         </nav>
 
         <div className="text-center mb-16">
-          <span className="section-eyebrow inline-block mb-4 text-xs font-bold uppercase tracking-wider text-[#3b82f6]">ÉTUDES DE CAS</span>
+          <span className="section-eyebrow inline-block mb-4 text-xs font-bold uppercase tracking-wider text-[#3b82f6]">CAS D'USAGE</span>
           <h1 className="text-4xl lg:text-5xl font-bold text-white mb-6 leading-tight">
-            Campagnes Propulsées<br />
-            par Vayonis
+            Ce que vous pouvez publier<br />
+            avec Vayonis
           </h1>
           <p className="text-[#9fa4b8] text-lg max-w-2xl mx-auto leading-relaxed">
-            Découvrez comment nos clients utilisent Vayonis pour développer leur audience et automatiser leur présence sociale.
+            Carrousels, reels, vidéos courtes et publications professionnelles : préparez vos contenus par réseau, depuis un seul calendrier.
           </p>
         </div>
 
@@ -44,13 +44,13 @@ export default function CampagnesPage() {
         <div className="projects-mosaic-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {projects.map((p, i) => (
             <div key={i} className={`project-item relative rounded-3xl overflow-hidden border border-white/10 group ${p.featured ? "featured-project" : ""}`}>
-              <img src={p.img} alt={p.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+              <div aria-hidden className="w-full aspect-[4/3] bg-gradient-to-br from-[#3b82f6]/50 via-[#212432] to-[#11131b]" />
               <div className="absolute inset-0 bg-black/60 flex flex-col items-end justify-end p-6 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                 <span className="text-xs font-bold uppercase tracking-wider text-[#3b82f6] mb-2">{p.category}</span>
                 <h4 className="text-white font-bold text-lg mb-4">{p.title}</h4>
                 <p className="text-[#9fa4b8] text-sm mb-6 max-w-xs">{p.desc}</p>
-                <Link href="#contact" className="inline-flex items-center gap-2 text-sm font-bold text-[#3b82f6]">
-                  Voir le cas
+                <Link href="/inscription" className="inline-flex items-center gap-2 text-sm font-bold text-[#3b82f6]">
+                  Commencer
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
                     <polyline points="9 18 15 12 9 6" />
                   </svg>

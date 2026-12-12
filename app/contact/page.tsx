@@ -21,7 +21,7 @@ export default function ContactPage() {
     try {
       // Utilisation de l'endpoint feedback pour stocker le message de contact
       await sendFeedback(5, `Contact depuis le site web — Nom: ${name}, Email: ${email}, Entreprise: ${company}, Forfait: ${plan}, Message: ${message}`);
-      setFeedback({ type: "success", text: "Votre message a été envoyé avec succès ! Nous vous répondrons sous 2 heures." });
+      setFeedback({ type: "success", text: "Votre message a été envoyé avec succès ! Nous vous répondrons dès que possible." });
       setName("");
       setEmail("");
       setCompany("");
@@ -51,14 +51,12 @@ export default function ContactPage() {
               Stratégie Digitale
             </h1>
             <p className="text-[#9fa4b8] text-lg mb-8 leading-relaxed">
-              Une question sur nos offres, une démo personnalisée ou une intégration API sur mesure ? Notre équipe vous répond sous 2 heures.
+              Une question sur nos offres, une démonstration personnalisée ou une intégration sur mesure ? Notre équipe vous répondra dès que possible.
             </p>
 
             <div className="contact-cards-list space-y-4">
               {[
-                { icon: "📍", title: "Siège & Studio", text: "48 Avenue de l'Innovation, 75008 Paris" },
                 { icon: "✉️", title: "Email Direct", text: "contact@vayonis.io" },
-                { icon: "📞", title: "Assistance Commerciale", text: "+33 1 86 95 42 10" },
               ].map((c, i) => (
                 <div key={i} className="contact-mini-card flex items-start gap-4 p-6 rounded-2xl border border-white/10 bg-[#212432]/30 backdrop-blur-sm hover:border-[#3b82f6]/50 transition-colors">
                   <span className="contact-badge text-2xl flex-shrink-0">{c.icon}</span>
@@ -76,7 +74,7 @@ export default function ContactPage() {
               </div>
               <div>
                 <strong className="text-white text-sm block">Démo en direct</strong>
-                <span className="text-xs text-[#9fa4b8]">Réservez une démonstration personnalisée de 30 minutes.</span>
+                <span className="text-xs text-[#9fa4b8]">Réservez une démonstration personnalisée de la plateforme.</span>
               </div>
             </div>
           </div>
@@ -131,10 +129,10 @@ export default function ContactPage() {
                   className="w-full px-4 py-3 rounded-xl border border-white/20 bg-[#212432]/50 text-white placeholder-[#9fa4b8] focus:outline-none focus:border-[#3b82f6]"
                 >
                   <option value="">Sélectionner une option</option>
-                  <option value="pro">Forfait Pro (49€/mois)</option>
-                  <option value="starter">Forfait Créateur (19€/mois)</option>
-                  <option value="agency">Forfait Agence (119€/mois)</option>
-                  <option value="demo">Demande de Démo Live</option>
+                  <option value="other">Question sur les offres</option>
+                  <option value="creator">Je suis créateur</option>
+                  <option value="agency">Je représente une agence</option>
+                  <option value="demo">Demande de démonstration</option>
                 </select>
               </div>
             </div>

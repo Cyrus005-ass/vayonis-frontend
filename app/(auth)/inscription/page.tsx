@@ -355,7 +355,7 @@ export default function InscriptionPage() {
         </div>
       </div>
 
-      <aside className="auth-right-visual" style={{ backgroundImage: "url('https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1200&q=85')" }}>
+      <aside className="auth-right-visual">
         <div className="auth-glass-box">
           <span className="section-eyebrow">CRÉEZ. PUBLIEZ. RAYONNEZ.</span>
           <h2 style={{ fontFamily: "'Poppins',sans-serif", fontSize: "22px", marginBottom: "10px", color: "var(--vs-text-white)" }}>
