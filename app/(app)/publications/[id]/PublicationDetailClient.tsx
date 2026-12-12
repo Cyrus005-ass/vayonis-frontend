@@ -19,11 +19,7 @@ function targetBadge(status: string) {
 }
 
 function targetError(t: PostTarget): string | null {
-  for (const k of ["error_message", "error", "last_error", "failure_reason"]) {
-    const v = t[k]
-    if (typeof v === "string" && v.trim()) return v
-  }
-  return null
+  return t.error_message?.trim() ? t.error_message : null
 }
 
 export default function PublicationDetailClient({ id }: { id: string }) {
