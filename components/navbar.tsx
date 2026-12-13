@@ -5,8 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { InkThemeSwitcher } from "@/components/ui/ink-theme-switcher";
 import { auth } from "@/lib/api";
-
-const NAVBAR_HIDDEN_PATHS = ["/connexion", "/inscription", "/mot-de-passe-oublie", "/reinitialiser-mot-de-passe"];
+import { isSiteChromeHidden } from "@/lib/site-chrome";
 
 export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -17,7 +16,7 @@ export function Navbar() {
     setAccountLabel(auth.getToken() ? "Mon compte" : null);
   }, [pathname]);
 
-  if (pathname && NAVBAR_HIDDEN_PATHS.includes(pathname)) {
+  if (isSiteChromeHidden(pathname)) {
     return null;
   }
 

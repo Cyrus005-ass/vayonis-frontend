@@ -1,5 +1,9 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Mail } from "lucide-react";
+import { isSiteChromeHidden } from "@/lib/site-chrome";
 
 const platformLinks = [
   { label: "Fonctionnalités", href: "/services" },
@@ -22,6 +26,11 @@ const legalLinks = [
 ];
 
 export default function Footer() {
+  const pathname = usePathname();
+  if (isSiteChromeHidden(pathname)) {
+    return null;
+  }
+
   return (
     <footer className="border-t border-[var(--vs-border-subtle)] bg-[var(--vs-bg-footer)]">
       <div className="mx-auto grid max-w-[1140px] gap-10 px-6 py-14 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr]">
