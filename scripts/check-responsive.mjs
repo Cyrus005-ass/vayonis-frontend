@@ -3,7 +3,7 @@ import { mkdir } from "node:fs/promises";
 
 const BASE = process.env.BASE_URL ?? "http://localhost:3000";
 const PAGES = ["/", "/connexion", "/inscription", "/contact", "/services", "/about"];
-const WIDTHS = [360, 390, 768, 1024, 1440];
+const WIDTHS = [280, 320, 360, 390, 768, 1024, 1440];
 
 await mkdir("shots", { recursive: true });
 

@@ -32,7 +32,7 @@ export function AboutSection() {
               vos rapports d'audience et vos validations clients en un seul espace fluide.
             </p>
 
-            <div className="about-tabs flex gap-2 mb-6">
+            <div className="about-tabs flex flex-wrap gap-2 mb-6">
               <button className="about-tab px-4 py-2 rounded-lg border border-[#3b82f6]/30 bg-[#3b82f6]/10 text-[#3b82f6] font-medium text-sm active">Notre Mission</button>
               <button className="about-tab px-4 py-2 rounded-lg border border-white/10 text-[#9fa4b8] font-medium text-sm hover:border-[#3b82f6]/50">Notre Vision</button>
               <button className="about-tab px-4 py-2 rounded-lg border border-white/10 text-[#9fa4b8] font-medium text-sm hover:border-[#3b82f6]/50">Technologie</button>

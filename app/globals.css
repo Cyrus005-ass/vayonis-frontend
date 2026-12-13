@@ -191,6 +191,7 @@
   display: inline-flex;
   align-items: center;
   gap: 10px;
+  min-width: 0;
   text-decoration: none;
 }
 
@@ -221,7 +222,7 @@
   padding: 0;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
   .nav-links {
     display: flex;
   }
@@ -375,7 +376,7 @@
   display: flex;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
   .nav-toggle {
     display: none;
   }
@@ -393,6 +394,28 @@
   gap: 12px;
   border-bottom: 1px solid var(--vs-border-subtle);
   box-shadow: var(--vs-shadow-card);
+}
+
+@media (max-width: 639px) {
+  .nav-inner {
+    padding: 0 12px;
+    gap: 8px;
+  }
+
+  .logo-text {
+    font-size: 16px;
+  }
+
+  .nav-actions {
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .nav-actions .nav-label,
+  .nav-actions .nav-search,
+  .nav-actions .nav-bell {
+    display: none;
+  }
 }
 
 .theme-anim {
