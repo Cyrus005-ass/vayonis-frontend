@@ -445,6 +445,18 @@
   transition-duration: 0.01ms !important;
 }
 
+.vayonis-logo-for-light {
+  display: none;
+}
+
+[data-theme="light"] .vayonis-logo-for-light {
+  display: block;
+}
+
+[data-theme="light"] .vayonis-logo-for-dark {
+  display: none;
+}
+
 /* Respecter le réglage « réduire les animations » du système */
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -563,6 +575,27 @@
 .auth-divider span {
   flex: 1;
   border-top: 1px solid var(--vs-border-subtle);
+}
+
+.btn-google-oauth {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--vs-border-subtle);
+  background: #ffffff;
+  color: var(--vs-text-dark);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  margin-bottom: 16px;
+}
+
+.btn-google-oauth:hover {
+  border-color: var(--vs-accent-primary);
 }
 
 .field-group {

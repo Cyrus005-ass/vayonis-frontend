@@ -7,6 +7,7 @@ import type { FormEvent } from "react"
 import { AnimatePresence, motion } from "motion/react"
 import { ApiError, auth, register } from "@/lib/api"
 import { GoogleButton } from "@/components/google-button"
+import { Logo } from "@/components/logo"
 
 const PROFILES = [
   { value: "createur", label: "Créateur / Influenceur", desc: "Personal branding & contenu" },
@@ -107,6 +108,9 @@ export default function InscriptionPage() {
     <main className="auth-split-layout">
       <div className="auth-left-panel">
         <div className="auth-card">
+          <Link href="/" aria-label="Accueil VAYONIS" style={{ display: "inline-flex", marginBottom: "24px" }}>
+            <Logo variant="auto" className="h-9" />
+          </Link>
           <form onSubmit={onSubmit} className="space-y-5" noValidate>
             {serverError ? (
               <p role="alert" className="rounded-lg border border-destructive bg-destructive/15 px-4 py-3 text-sm text-foreground text-center">
@@ -124,7 +128,7 @@ export default function InscriptionPage() {
                   Configurez votre espace social media en moins de 2 minutes.
                 </p>
 
-                <GoogleButton />
+                <GoogleButton label="S'inscrire avec Google" />
 
                 <div className="auth-divider"><span>ou avec votre adresse e-mail</span></div>
 
@@ -357,11 +361,12 @@ export default function InscriptionPage() {
 
       <aside className="auth-right-visual">
         <div className="auth-glass-box">
-          <span className="section-eyebrow">CRÉEZ. PUBLIEZ. RAYONNEZ.</span>
-          <h2 style={{ fontFamily: "'Poppins',sans-serif", fontSize: "22px", marginBottom: "10px", color: "var(--vs-text-white)" }}>
+          <Logo variant="blanc" className="h-8" />
+          <span className="section-eyebrow" style={{ marginTop: "20px" }}>CRÉEZ. PUBLIEZ. RAYONNEZ.</span>
+          <h2 style={{ fontFamily: "'Poppins',sans-serif", fontSize: "22px", marginBottom: "10px", color: "#ffffff" }}>
             La plateforme qui crée, publie et surveille vos réseaux sociaux.
           </h2>
-          <p style={{ fontSize: "14px", color: "var(--vs-text-muted)", marginBottom: "0", lineHeight: 1.6 }}>
+          <p style={{ fontSize: "14px", color: "#d0d4e4", marginBottom: "0", lineHeight: 1.6 }}>
             Rejoignez les créateurs et agences qui centralisent leur calendrier éditorial et leurs statistiques sur Vayonis.
           </p>
         </div>

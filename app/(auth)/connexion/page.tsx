@@ -6,6 +6,7 @@ import { useEffect, useState } from "react"
 import type { FormEvent } from "react"
 import { ApiError, auth, login } from "@/lib/api"
 import { GoogleButton } from "@/components/google-button"
+import { Logo } from "@/components/logo"
 
 export default function ConnexionPage() {
   const router = useRouter()
@@ -39,6 +40,9 @@ export default function ConnexionPage() {
     <main className="auth-split-layout">
       <div className="auth-left-panel">
         <div className="auth-card">
+          <Link href="/" aria-label="Accueil VAYONIS" style={{ display: "inline-flex", marginBottom: "24px" }}>
+            <Logo variant="auto" className="h-9" />
+          </Link>
           <span className="section-eyebrow">ESPACE MEMBRE</span>
           <h1 style={{ fontFamily: "'Poppins',sans-serif", fontSize: "24px", marginBottom: "6px" }}>
             Bon retour sur Vayonis
@@ -104,11 +108,12 @@ export default function ConnexionPage() {
 
       <aside className="auth-right-visual">
         <div className="auth-glass-box">
-          <span className="section-eyebrow">ANALYTICS EN TEMPS RÉEL</span>
-          <h2 style={{ fontFamily: "'Poppins',sans-serif", fontSize: "22px", marginBottom: "10px", color: "var(--vs-text-white)" }}>
+          <Logo variant="blanc" className="h-8" />
+          <span className="section-eyebrow" style={{ marginTop: "20px" }}>ANALYTICS EN TEMPS RÉEL</span>
+          <h2 style={{ fontFamily: "'Poppins',sans-serif", fontSize: "22px", marginBottom: "10px", color: "#ffffff" }}>
             Transformez vos données sociales en décisions claires.
           </h2>
-          <p style={{ fontSize: "14px", color: "var(--vs-text-muted)", marginBottom: "0", lineHeight: 1.6 }}>
+          <p style={{ fontSize: "14px", color: "#d0d4e4", marginBottom: "0", lineHeight: 1.6 }}>
             Suivez l'engagement de vos campagnes et générez vos rapports clients en un clic.
           </p>
         </div>

@@ -46,6 +46,11 @@ describe("Page Connexion", () => {
     render(<ConnexionPage />);
     expect(hasText(/Mot de passe oublié/)).toBe(true);
   });
+
+  it("affiche le logo VAYONIS", () => {
+    render(<ConnexionPage />);
+    expect(screen.getAllByAltText("VAYONIS").length).toBeGreaterThan(0);
+  });
 });
 
 describe("Page Inscription", () => {
@@ -63,11 +68,16 @@ describe("Page Inscription", () => {
 
   it("affiche le bouton Google", () => {
     render(<InscriptionPage />);
-    expect(hasText(/Continuer avec Google/)).toBe(true);
+    expect(hasText(/S'inscrire avec Google/)).toBe(true);
   });
 
   it("affiche le lien vers la connexion", () => {
     render(<InscriptionPage />);
     expect(hasText(/Se connecter/)).toBe(true);
+  });
+
+  it("affiche le logo VAYONIS", () => {
+    render(<InscriptionPage />);
+    expect(screen.getAllByAltText("VAYONIS").length).toBeGreaterThan(0);
   });
 });

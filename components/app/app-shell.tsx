@@ -115,7 +115,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       {/* Menu de gauche (ordinateur) */}
       <aside className="fixed inset-y-0 left-0 z-40 hidden w-64 flex-col border-r border-sidebar-border bg-sidebar p-4 lg:flex">
         <Link href="/dashboard" className="px-2 pt-1">
-          <Logo variant="violet" className="h-8" />
+          <Logo variant="auto" className="h-8" />
         </Link>
         <nav aria-label="Navigation principale" className="mt-8 flex flex-1 flex-col gap-1">
           {NAV_ITEMS.map((item) => (
@@ -139,7 +139,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <div className="lg:pl-64">
         <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-3 border-b border-border bg-background/90 px-4 backdrop-blur lg:justify-end lg:px-8">
           <Link href="/dashboard" className="lg:hidden">
-            <Logo variant="violet" className="h-7" />
+            <Logo variant="auto" className="h-7" />
           </Link>
           <div className="flex items-center gap-2">
             {CREATE_ITEM.ready ? (
