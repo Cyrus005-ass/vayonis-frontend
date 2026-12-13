@@ -48,7 +48,35 @@ function accountHealth(a: SocialAccount): { label: string; ok: boolean } {
   return { label: "Connecté", ok: true }
 }
 
-type Data = { analytics: Analytics; posts: Post[]; accounts: SocialAccount[] }
+type BlockState<T> =
+  | { status: "loading" }
+  | { status: "error"; message: string }
+  | { status: "ready"; value: T }
+
+function toBlock<T>(r: PromiseSettledResult<T>): BlockState<T> {
+  return r.status === "fulfilled"
+    ? { status: "ready", value: r.value }
+    : {
+        status: "error",
+        message: r.reason instanceof ApiError ? r.reason.message : "Impossible de charger ces données.",
+      }
+}
+
+function BlockError({ message, onRetry, dark = false }: { message: string; onRetry: () => void; dark?: boolean }) {
+  return (
+    <div
+      role="alert"
+      className={`flex flex-wrap items-center justify-between gap-3 rounded-lg border px-4 py-3 text-sm ${
+        dark ? "border-white/25 bg-white/10 text-white" : "border-destructive bg-destructive/15 text-foreground"
+      }`}
+    >
+      <p>{message}</p>
+      <Button variant="outline" size="sm" onClick={onRetry} className={dark ? "border-white/40 bg-white/10 text-white hover:bg-white/20" : undefined}>
+        Réessayer
+      </Button>
+    </div>
+  )
+}
 
 // Message affiché au retour de la connexion d'un réseau (?connected= ou ?connect_error=)
 function ConnectBanner() {
@@ -86,7 +114,7 @@ function Skeleton({ className = "" }: { className?: string }) {
   return <div className={`animate-pulse rounded-lg bg-muted ${className}`} />
 }
 
-function MetricCard({ label, value, dot }: { label: string; value: number | undefined; dot?: "turquoise" | "coral" }) {
+function MetricCard({ label, value, dot }: { label: string; value: number | string | undefined; dot?: "turquoise" | "coral" }) {
   return (
     <Card className="gap-1 py-4">
       <CardContent>
@@ -106,41 +134,48 @@ function MetricCard({ label, value, dot }: { label: string; value: number | unde
 
 export default function DashboardPage() {
   const user = useUser()
-  const [data, setData] = useState<Data | null>(null)
-  const [error, setError] = useState<string | null>(null)
+  const [postsState, setPostsState] = useState<BlockState<Post[]>>({ status: "loading" })
+  const [analyticsState, setAnalyticsState] = useState<BlockState<Analytics>>({ status: "loading" })
+  const [accountsState, setAccountsState] = useState<BlockState<SocialAccount[]>>({ status: "loading" })
 
   const load = useCallback(async () => {
-    try {
-      const [analytics, posts, accounts] = await Promise.all([getAnalytics(), listPosts(), listSocialAccounts()])
-      setData({ analytics, posts, accounts })
-      setError(null)
-    } catch (e) {
-      setError(e instanceof ApiError ? e.message : "Impossible de charger vos données.")
-    }
+    const [postsR, analyticsR, accountsR] = await Promise.allSettled([
+      listPosts(),
+      getAnalytics(),
+      listSocialAccounts(),
+    ])
+    setPostsState(toBlock(postsR))
+    setAnalyticsState(toBlock(analyticsR))
+    setAccountsState(toBlock(accountsR))
   }, [])
 
   useEffect(() => {
     load()
   }, [load])
 
+  const posts = postsState.status === "ready" ? postsState.value : []
+  const accounts = accountsState.status === "ready" ? accountsState.value : []
+
   const next = useMemo(() => {
-    if (!data) return undefined
+    if (postsState.status !== "ready") return undefined
     const now = Date.now()
-    return data.posts
+    return posts
       .filter((p) => p.status === "scheduled" && p.scheduled_at && new Date(p.scheduled_at).getTime() > now)
       .sort((a, b) => new Date(a.scheduled_at!).getTime() - new Date(b.scheduled_at!).getTime())[0]
-  }, [data])
+  }, [posts, postsState.status])
 
   const recent = useMemo(
     () =>
-      data
-        ? [...data.posts].sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime()).slice(0, 5)
+      postsState.status === "ready"
+        ? [...posts].sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime()).slice(0, 5)
         : [],
-    [data]
+    [posts, postsState.status]
   )
 
   const firstName = user.full_name?.trim().split(/\s+/)[0]
-  const a = data?.analytics
+  const analytics = analyticsState.status === "ready" ? analyticsState.value : null
+  const metricValue = (n: number | undefined): number | string | undefined =>
+    analyticsState.status === "loading" ? undefined : (n ?? "—")
 
   return (
     <div className="flex flex-col gap-8">
@@ -153,20 +188,11 @@ export default function DashboardPage() {
         <p className="text-muted-foreground">Voici où en sont vos publications.</p>
       </div>
 
-      {error ? (
-        <div role="alert" className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-destructive bg-destructive/15 px-4 py-3 text-sm text-foreground">
-          <p>{error}</p>
-          <Button variant="outline" size="sm" onClick={load}>
-            Réessayer
-          </Button>
-        </div>
-      ) : null}
-
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-        <MetricCard label="Publications" value={a?.total_posts} />
-        <MetricCard label="Publiées" value={a?.published} dot="turquoise" />
-        <MetricCard label="Programmées" value={a?.scheduled} />
-        <MetricCard label="Échecs" value={a?.failed} dot={a && a.failed > 0 ? "coral" : undefined} />
+        <MetricCard label="Publications" value={metricValue(analytics?.total_posts)} />
+        <MetricCard label="Publiées" value={metricValue(analytics?.published)} dot="turquoise" />
+        <MetricCard label="Programmées" value={metricValue(analytics?.scheduled)} />
+        <MetricCard label="Échecs" value={metricValue(analytics?.failed)} dot={analytics && analytics.failed > 0 ? "coral" : undefined} />
       </div>
 
       <div className="grid gap-6 lg:grid-cols-3">
@@ -176,15 +202,17 @@ export default function DashboardPage() {
             <CardDescription>Vos 5 dernières publications.</CardDescription>
           </CardHeader>
           <CardContent className="flex flex-col gap-2">
-            {!data ? (
+            {postsState.status === "loading" ? (
               <>
                 <Skeleton className="h-14" />
                 <Skeleton className="h-14" />
                 <Skeleton className="h-14" />
               </>
+            ) : postsState.status === "error" ? (
+              <BlockError message={postsState.message} onRetry={load} />
             ) : recent.length === 0 ? (
               <div className="rounded-lg bg-muted px-4 py-8 text-center">
-                <p className="font-heading text-lg font-medium">Votre première publication vous attend</p>
+                <p className="font-heading text-lg font-medium">Aucune publication pour le moment</p>
                 <p className="mt-1 text-sm text-muted-foreground">Créez-la et programmez-la : elle apparaîtra ici.</p>
               </div>
             ) : (
@@ -206,8 +234,12 @@ export default function DashboardPage() {
         <div className="flex flex-col gap-6">
           <section className="rounded-lg bg-charcoal p-5 text-white">
             <p className="text-sm text-white/80">Prochaine publication</p>
-            {!data ? (
+            {postsState.status === "loading" ? (
               <div className="mt-3 h-8 w-40 animate-pulse rounded-lg bg-white/15" />
+            ) : postsState.status === "error" ? (
+              <div className="mt-3">
+                <BlockError message={postsState.message} onRetry={load} dark />
+              </div>
             ) : next ? (
               <>
                 <p className="mt-2 font-heading text-xl leading-snug font-medium">
@@ -226,15 +258,17 @@ export default function DashboardPage() {
               <CardDescription>État de vos comptes connectés.</CardDescription>
             </CardHeader>
             <CardContent className="flex flex-col gap-3">
-              {!data ? (
+              {accountsState.status === "loading" ? (
                 <>
                   <Skeleton className="h-6" />
                   <Skeleton className="h-6" />
                 </>
-              ) : data.accounts.length === 0 ? (
+              ) : accountsState.status === "error" ? (
+                <BlockError message={accountsState.message} onRetry={load} />
+              ) : accounts.length === 0 ? (
                 <p className="text-sm text-muted-foreground">Aucun réseau connecté pour le moment.</p>
               ) : (
-                data.accounts.map((acc) => {
+                accounts.map((acc) => {
                   const h = accountHealth(acc)
                   return (
                     <div key={acc.id} className="flex items-center gap-3 text-sm">
