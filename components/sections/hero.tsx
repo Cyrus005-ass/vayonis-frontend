@@ -1,11 +1,21 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 
 export function HeroSection() {
   return (
     <header className="hero-wrapper relative z-10" id="home">
-      <div className="hero-bg absolute inset-0 z-0 bg-gradient-to-br from-[#2a2356] via-[#151826] to-[#0b3b42]" />
+      <div className="hero-bg absolute inset-0 z-0 overflow-hidden bg-gradient-to-br from-[#2a2356] via-[#151826] to-[#0b3b42]">
+        <Image
+          src="/images/hero.webp"
+          alt="Équipe travaillant sur des ordinateurs portables autour d'une table"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover"
+        />
+      </div>
       <div className="hero-overlay absolute inset-0 z-1" style={{
         background: "linear-gradient(180deg, rgba(17, 19, 27, 0.70) 0%, rgba(24, 26, 36, 0.90) 100%)",
       }} />
@@ -20,7 +30,7 @@ export function HeroSection() {
 
           <div className="hero-title-bracket-row flex items-center justify-center lg:justify-start gap-6 mb-4">
             <span className="bracket-left w-3 h-[2px] bg-[#3b82f6] relative" />
-            <h1 className="hero-title-masked text-5xl lg:text-7xl font-bold leading-tight tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-[#3b82f6] via-[#7c6cf0] to-[#00bfc5]">
+            <h1 className="hero-title-masked text-5xl lg:text-7xl font-bold leading-tight tracking-tighter text-white">
               Social Media
             </h1>
             <span className="bracket-right w-3 h-[2px] bg-[#3b82f6] relative" />

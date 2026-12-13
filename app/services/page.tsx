@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { Calendar, BarChart3, Star, Layout, Bot, MessageCircle, ArrowRight } from "lucide-react";
 
 const ICONS: Record<string, React.ReactNode> = {
@@ -19,6 +20,8 @@ const services = [
     desc: "Programmez Reels, Shorts, Carrousels et Threads sur une grille visuelle glisser-déposer.",
     items: ["Aperçu natif avant publication", "Recyclage automatique des top posts", "Validation client en un lien"],
     color: "#3b82f6",
+    image: "/images/calendrier.webp",
+    alt: "Calendrier éditorial affiché sur un écran d'ordinateur",
   },
   {
     num: "02",
@@ -26,6 +29,8 @@ const services = [
     desc: "Suivez l'évolution de vos abonnés, le taux d'engagement réel et le ROI de chaque campagne.",
     items: ["Tableaux de bord multi-comptes", "Benchmark concurrentiel en direct", "Rapports marque blanche automatisés"],
     color: "#00bfc5",
+    image: "/images/analytics.webp",
+    alt: "Tableaux de bord et graphiques d'analyse sur un écran",
   },
   {
     num: "03",
@@ -33,6 +38,8 @@ const services = [
     desc: "Générez des hooks viraux, hashtags ciblés et scripts vidéo adaptés à votre ton de marque.",
     items: ["Générateur de hooks TikTok & Reels", "Boîte de réception sociale unifiée", "Bibliothèque média cloud partagée"],
     color: "#ff7469",
+    image: "/images/copywriting.webp",
+    alt: "Personne rédigeant un contenu sur un ordinateur portable",
   },
   {
     num: "04",
@@ -40,6 +47,8 @@ const services = [
     desc: "Connectez tous vos comptes sociaux et publiez en une fois depuis un seul calendrier.",
     items: ["Calendrier unifié", "Drag & drop intuitif", "Publication différée intelligente"],
     color: "#a58bea",
+    image: "/images/hero.webp",
+    alt: "Publications préparées sur plusieurs réseaux depuis un ordinateur",
   },
   {
     num: "05",
@@ -47,6 +56,8 @@ const services = [
     desc: "Automatisez vos tâches répétitives et collaborez avec votre équipe en temps réel.",
     items: ["Génération de contenu IA", "Workflow d'approbation client", "Rôles et permissions granulaires"],
     color: "#7fd9dc",
+    image: "/images/pourquoi.webp",
+    alt: "Équipe collaborant sur un flux de travail autour d'un écran",
   },
   {
     num: "06",
@@ -54,6 +65,8 @@ const services = [
     desc: "Répondez aux commentaires et messages privés depuis une boîte de réception unifiée.",
     items: ["Boîte de réception sociale", "Modération des commentaires", "Historique des conversations"],
     color: "#6c45d9",
+    image: "/images/copywriting.webp",
+    alt: "Gestion des messages et commentaires depuis un ordinateur portable",
   },
 ];
 
@@ -82,8 +95,14 @@ export default function ServicesPage() {
           {services.map((s) => (
             <article key={s.num} className="service-card rounded-3xl overflow-hidden border border-white/10 bg-[#212432]/30 backdrop-blur-sm hover:border-[#3b82f6]/50 transition-all duration-300 group">
               <div className="service-img-wrap h-64 overflow-hidden relative">
-                <div aria-hidden className="w-full h-full bg-gradient-to-br from-[#3b82f6]/50 via-[#212432] to-[#11131b]" />
-                <span className="absolute top-6 right-6 w-10 h-10 rounded-xl flex items-center justify-center bg-[#3b82f6]/20 text-[#3b82f6] border border-[#3b82f6]/30 backdrop-blur-sm">
+                <Image
+                  src={s.image}
+                  alt={s.alt}
+                  fill
+                  sizes="(min-width: 1024px) 360px, 100vw"
+                  className="object-cover"
+                />
+                <span className="absolute top-6 right-6 z-10 w-10 h-10 rounded-xl flex items-center justify-center bg-[#3b82f6]/20 text-[#3b82f6] border border-[#3b82f6]/30 backdrop-blur-sm">
                   {ICONS[s.num]}
                 </span>
               </div>

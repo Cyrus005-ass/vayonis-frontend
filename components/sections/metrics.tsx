@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 
 const benefits = [
   { title: "Planification centralisée", desc: "Organisez vos publications multi-réseaux depuis un calendrier unique." },
@@ -13,6 +14,13 @@ export function MetricsSection() {
   return (
     <section className="video-metrics-section py-24 px-6">
       <div className="video-banner-area relative rounded-3xl overflow-hidden bg-gradient-to-br from-[#2a2356] via-[#151826] to-[#0b3b42]">
+        <Image
+          src="/images/analytics.webp"
+          alt="Tableau de bord analytique affichant des graphiques de performance"
+          fill
+          sizes="(min-width: 768px) 1140px, 100vw"
+          className="object-cover"
+        />
         <div className="video-dark-overlay absolute inset-0" style={{
           background: "linear-gradient(180deg, rgba(17, 19, 27, 0.80) 0%, rgba(24, 26, 36, 0.95) 100%)",
         }} />

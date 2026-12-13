@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 
 const services = [
   {
@@ -10,6 +11,8 @@ const services = [
     items: ["Aperçu natif avant publication", "Recyclage automatique des top posts", "Validation client en un lien"],
     icon: <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" strokeWidth="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg>,
     featured: false,
+    image: "/images/calendrier.webp",
+    alt: "Calendrier éditorial affiché sur un écran d'ordinateur",
   },
   {
     num: "02",
@@ -18,6 +21,8 @@ const services = [
     items: ["Tableaux de bord multi-comptes", "Benchmark concurrentiel en direct", "Rapports marque blanche automatisés"],
     icon: <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" strokeWidth="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>,
     featured: true,
+    image: "/images/analytics.webp",
+    alt: "Tableaux de bord et graphiques d'analyse sur un écran",
   },
   {
     num: "03",
@@ -26,6 +31,8 @@ const services = [
     items: ["Générateur de hooks TikTok & Reels", "Boîte de réception sociale unifiée", "Bibliothèque média cloud partagée"],
     icon: <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" strokeWidth="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>,
     featured: false,
+    image: "/images/copywriting.webp",
+    alt: "Personne rédigeant un contenu sur un ordinateur portable",
   },
 ];
 
@@ -42,8 +49,14 @@ export function ServicesSection() {
           {services.map((s) => (
             <article key={s.num} className={`service-card group relative rounded-3xl overflow-hidden border border-white/10 bg-[#212432]/30 backdrop-blur-sm ${s.featured ? "featured-accent border-[#3b82f6]/30 shadow-[0_0_40px_rgba(59,130,246,0.2)]" : ""}`}>
               <div className="service-img-wrap relative h-48 overflow-hidden">
-                <div aria-hidden className="w-full h-full bg-gradient-to-br from-[#3b82f6]/50 via-[#212432] to-[#11131b]" />
-                <span className={`service-corner-icon absolute top-4 right-4 w-8 h-8 rounded-lg flex items-center justify-center bg-white/10 text-white ${s.featured ? "dark bg-[#3b82f6]" : ""}`}>
+                <Image
+                  src={s.image}
+                  alt={s.alt}
+                  fill
+                  sizes="(min-width: 1024px) 360px, 100vw"
+                  className="object-cover"
+                />
+                <span className={`service-corner-icon absolute top-4 right-4 z-10 w-8 h-8 rounded-lg flex items-center justify-center bg-white/10 text-white ${s.featured ? "dark bg-[#3b82f6]" : ""}`}>
                   {s.icon}
                 </span>
               </div>

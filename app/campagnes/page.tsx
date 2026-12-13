@@ -43,27 +43,20 @@ export default function CampagnesPage() {
 
         <div className="projects-mosaic-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {projects.map((p, i) => (
-            <div key={i} className={`project-item relative rounded-3xl overflow-hidden border border-white/10 group ${p.featured ? "featured-project" : ""}`}>
-              <div aria-hidden className="w-full aspect-[4/3] bg-gradient-to-br from-[#3b82f6]/50 via-[#212432] to-[#11131b]" />
-              <div className="absolute inset-0 bg-black/60 flex flex-col items-end justify-end p-6 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                <span className="text-xs font-bold uppercase tracking-wider text-[#3b82f6] mb-2">{p.category}</span>
-                <h4 className="text-white font-bold text-lg mb-4">{p.title}</h4>
-                <p className="text-[#9fa4b8] text-sm mb-6 max-w-xs">{p.desc}</p>
-                <Link href="/inscription" className="inline-flex items-center gap-2 text-sm font-bold text-[#3b82f6]">
-                  Commencer
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                    <polyline points="9 18 15 12 9 6" />
-                  </svg>
-                </Link>
-              </div>
+            <div key={i} className={`project-item flex flex-col rounded-3xl border border-white/10 bg-[#212432]/30 p-6 ${p.featured ? "border-[#3b82f6]/30" : ""}`}>
+              <span className="text-xs font-bold uppercase tracking-wider text-[#3b82f6] mb-2">{p.category}</span>
+              <h4 className="text-white font-bold text-lg mb-4">{p.title}</h4>
+              <p className="text-[#9fa4b8] text-sm mb-6 leading-relaxed">{p.desc}</p>
+              <Link href="/inscription" className="mt-auto inline-flex items-center gap-2 text-sm font-bold text-[#3b82f6]">
+                Commencer
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                  <polyline points="9 18 15 12 9 6" />
+                </svg>
+              </Link>
               {p.featured && (
-                <div className="project-accent-pill absolute bottom-4 left-4 right-4 flex items-center justify-between px-4 py-3 rounded-2xl bg-[#212432]/90 backdrop-blur-md border border-white/20">
-                  <div>
-                    <small className="text-[#9fa4b8] block">Multi-Réseaux</small>
-                    <strong className="text-white font-semibold">{p.title}</strong>
-                  </div>
-                  <span className="pill-arrow text-[#3b82f6] font-bold">→</span>
-                </div>
+                <span className="mt-4 inline-flex w-fit items-center rounded-lg border border-white/20 bg-[#212432]/90 px-3 py-1.5 text-xs font-semibold text-white">
+                  Multi-Réseaux
+                </span>
               )}
             </div>
           ))}

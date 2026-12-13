@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 
 export default function AboutPage() {
   return (
@@ -15,9 +16,13 @@ export default function AboutPage() {
         <div className="about-grid grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
           <div className="about-media relative">
             <div className="about-photo-frame relative overflow-hidden rounded-3xl border border-white/10 shadow-2xl h-[500px]">
-              <div aria-hidden className="w-full h-full bg-gradient-to-br from-[#3b82f6]/50 via-[#212432] to-[#11131b] flex items-center justify-center">
-                <span className="text-white/70 text-sm font-medium px-6 text-center">Votre calendrier éditorial, vos comptes, vos rapports</span>
-              </div>
+              <Image
+                src="/images/hero.webp"
+                alt="Équipe planifiant des publications autour d'un ordinateur portable"
+                fill
+                sizes="(min-width: 1024px) 540px, 100vw"
+                className="object-cover"
+              />
             </div>
             <div className="experience-stamp absolute -bottom-8 -left-8 flex items-center gap-3 bg-[#212432] border border-white/20 px-5 py-4 rounded-2xl backdrop-blur-md shadow-xl z-10">
               <div className="stamp-inner text-center">

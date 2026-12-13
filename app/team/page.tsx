@@ -32,8 +32,7 @@ export default function TeamPage() {
 
         <div className="team-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
           {expertise.map((t) => (
-            <div key={t.title} className="team-card relative rounded-3xl overflow-hidden border border-white/10 bg-[#212432]/30 backdrop-blur-sm">
-              <div aria-hidden className="h-40 bg-gradient-to-br from-[#3b82f6]/50 via-[#212432] to-[#11131b]" />
+            <div key={t.title} className="team-card relative rounded-3xl border border-white/10 bg-[#212432]/30 backdrop-blur-sm">
               <div className="team-trapezoid p-6">
                 <h4 className="text-white font-bold text-lg mb-2">{t.title}</h4>
                 <p className="text-[#9fa4b8] text-sm leading-relaxed">{t.desc}</p>

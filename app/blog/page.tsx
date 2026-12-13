@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 
 const posts = [
   { date: "14 Nov 2026", author: "Équipe Vayonis", title: "Algorithme Instagram : Comment Maximiser la Portée des Carrousels", desc: "Formats hybrides, rythme de publication et signaux d'engagement : les leviers à suivre pour vos carrousels.", tag: "Instagram" },
@@ -9,6 +10,15 @@ const posts = [
   { date: "19 Oct 2026", author: "Équipe Vayonis", title: "LinkedIn : Les Nouveaux Formats Qui Convertissent", desc: "Le guide complet des newsletters LinkedIn et des vidéos natives pour le B2B.", tag: "LinkedIn" },
   { date: "05 Oct 2026", author: "Équipe Vayonis", title: "TikTok Shop : Intégrer le Commerce à Votre Stratégie Social", desc: "Comment utiliser TikTok Shop pour vendre directement depuis vos vidéos.", tag: "TikTok" },
   { date: "22 Sep 2026", author: "Équipe Vayonis", title: "Calendrier Éditorial : Organiser Votre Mois de Contenu", desc: "La méthode Vayonis pour planifier efficacement sans s'épuiser.", tag: "Workflow" },
+];
+
+const blogImages = [
+  { src: "/images/calendrier.webp", alt: "Planification de publications Instagram sur un calendrier éditorial" },
+  { src: "/images/analytics.webp", alt: "Graphiques de mesure de performance sur un écran" },
+  { src: "/images/copywriting.webp", alt: "Rédaction de contenu assistée par ordinateur" },
+  { src: "/images/hero.webp", alt: "Créateurs préparant des publications professionnelles" },
+  { src: "/images/pourquoi.webp", alt: "Équipe travaillant sur une stratégie de contenus vidéo" },
+  { src: "/images/calendrier.webp", alt: "Organisation d'un mois de contenu sur un calendrier éditorial" },
 ];
 
 export default function BlogPage() {
@@ -33,11 +43,17 @@ export default function BlogPage() {
         </div>
 
         <div className="blog-grid grid grid-cols-1 lg:grid-cols-3 gap-8">
-          {posts.map((post) => (
+          {posts.map((post, i) => (
             <article key={post.date} className="blog-card rounded-3xl overflow-hidden border border-white/10 bg-[#212432]/30 backdrop-blur-sm flex flex-col hover:border-[#3b82f6]/50 transition-colors duration-300">
               <div className="blog-img-box h-56 overflow-hidden relative">
-                <div aria-hidden className="w-full h-full bg-gradient-to-br from-[#3b82f6]/50 via-[#212432] to-[#11131b]" />
-                <span className="blog-tag absolute top-4 left-4 inline-block px-3 py-1 rounded text-xs font-bold text-[#3b82f6] border border-[#3b82f6]/20">{post.tag}</span>
+                <Image
+                  src={blogImages[i].src}
+                  alt={blogImages[i].alt}
+                  fill
+                  sizes="(min-width: 1024px) 360px, 100vw"
+                  className="object-cover"
+                />
+                <span className="blog-tag absolute top-4 left-4 z-10 inline-block px-3 py-1 rounded text-xs font-bold text-[#3b82f6] border border-[#3b82f6]/20 bg-[#181a24]/80 backdrop-blur-sm">{post.tag}</span>
               </div>
               <div className="blog-text-box p-6 flex flex-col">
                 <div className="blog-meta flex gap-2 text-xs text-[#9fa4b8] mb-3">

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 
 const whyFeatures = [
   { num: "01", title: "Connexions officielles", desc: "Connectez vos comptes via les connexions proposées par chaque plateforme.", accent: false },
@@ -39,9 +40,13 @@ export function WhyChooseSection() {
 
           <div className="why-right">
             <div className="why-photo-frame relative overflow-hidden rounded-2xl border border-white/10 shadow-2xl h-[400px]">
-              <div aria-hidden className="w-full h-full bg-gradient-to-br from-[#3b82f6]/50 via-[#212432] to-[#11131b] flex items-center justify-center">
-                <span className="text-white/70 text-sm font-medium px-6 text-center">Calendrier, validation et analytics au même endroit</span>
-              </div>
+              <Image
+                src="/images/pourquoi.webp"
+                alt="Équipe collaborant autour d'un écran pendant une réunion de travail"
+                fill
+                sizes="(min-width: 1024px) 540px, 100vw"
+                className="object-cover"
+              />
             </div>
           </div>
         </div>

@@ -30,21 +30,14 @@ export function ProjectsSection() {
 
         <div className="projects-mosaic-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {projects.map((p, i) => (
-            <div key={i} className={`project-item relative rounded-2xl overflow-hidden border border-white/10 group ${p.span === "row-2" ? "lg:row-span-2" : ""} ${p.span === "col-2" ? "lg:col-span-2" : ""} ${p.featured ? "featured-project" : ""}`}>
-              <div aria-hidden className="w-full aspect-[4/3] lg:h-full bg-gradient-to-br from-[#3b82f6]/50 via-[#212432] to-[#11131b]" />
-              <div className="project-hover-card absolute inset-0 bg-black/60 flex flex-col items-end justify-end p-6 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                <span className="text-xs font-bold uppercase tracking-wider text-[#3b82f6] mb-2">{p.category}</span>
-                <h4 className="text-white font-bold text-lg">{p.title}</h4>
-                <p className="text-[#9fa4b8] text-sm mt-2">{p.desc}</p>
-              </div>
+            <div key={i} className={`project-item flex flex-col rounded-2xl border border-white/10 bg-[#212432]/30 p-6 ${p.span === "row-2" ? "lg:row-span-2" : ""} ${p.span === "col-2" ? "lg:col-span-2" : ""} ${p.featured ? "border-[#3b82f6]/30" : ""}`}>
+              <span className="text-xs font-bold uppercase tracking-wider text-[#3b82f6] mb-2">{p.category}</span>
+              <h4 className="text-white font-bold text-lg">{p.title}</h4>
+              <p className="text-[#9fa4b8] text-sm mt-2 leading-relaxed">{p.desc}</p>
               {p.featured && (
-                <div className="project-accent-pill absolute bottom-4 left-4 right-4 flex items-center justify-between px-4 py-3 rounded-xl bg-[#212432]/90 backdrop-blur-md border border-white/20">
-                  <div>
-                    <small className="text-[#9fa4b8] block">Multi-Réseaux</small>
-                    <strong className="text-white font-semibold">{p.title}</strong>
-                  </div>
-                  <span className="pill-arrow text-[#3b82f6] font-bold">→</span>
-                </div>
+                <span className="mt-auto inline-flex w-fit items-center rounded-lg border border-white/20 bg-[#212432]/90 px-3 py-1.5 text-xs font-semibold text-white">
+                  Multi-Réseaux
+                </span>
               )}
             </div>
           ))}
