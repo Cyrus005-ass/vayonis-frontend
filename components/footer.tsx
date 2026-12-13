@@ -1,80 +1,85 @@
-"use client";
-
 import Link from "next/link";
+import { Mail } from "lucide-react";
+
+const platformLinks = [
+  { label: "Fonctionnalités", href: "/services" },
+  { label: "Campagnes", href: "/campagnes" },
+  { label: "Contact", href: "/contact" },
+];
+
+const quickLinks = [
+  { label: "À propos", href: "/about" },
+  { label: "Blog", href: "/blog" },
+  { label: "Contact", href: "/contact" },
+];
+
+const legalLinks = [
+  { label: "Confidentialité", href: "/politique-confidentialite" },
+  { label: "CGU", href: "/conditions-utilisation" },
+  { label: "Mentions légales", href: "/mentions-legales" },
+  { label: "Suppression des données", href: "/suppression-donnees" },
+  { label: "Cookies", href: "/cookies" },
+];
 
 export default function Footer() {
   return (
-    <footer className="site-footer border-t border-white/10 bg-[#090a0f]">
-      <div className="container footer-grid px-6 py-12 max-w-[1140px] mx-auto">
-        <div className="footer-col md:col-span-2 lg:col-span-1">
-          <Link href="/" className="brand-logo inline-flex items-center gap-2 mb-4" aria-label="Accueil VAYONIS">
+    <footer className="border-t border-[var(--vs-border-subtle)] bg-[var(--vs-bg-footer)]">
+      <div className="mx-auto grid max-w-[1140px] gap-10 px-6 py-14 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr]">
+        <div>
+          <Link href="/" className="brand-logo mb-4" aria-label="Accueil VAYONIS">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
             <img className="logo-img" src="/V.png" alt="Logo Vayonis" width="38" height="36" />
             <span className="logo-text">VAYO<span>NIS</span></span>
           </Link>
-          <p className="footer-about text-[#9fa4b8] text-sm mb-6 leading-relaxed">
-            La plateforme SaaS nouvelle génération pour planifier, analyser et scaler votre présence sur tous les réseaux sociaux.
+          <p className="mb-6 text-sm leading-relaxed text-[var(--vs-text-muted)]">
+            La plateforme pour planifier, publier et analyser vos réseaux sociaux depuis un seul espace.
           </p>
-          <ul className="footer-contact-list space-y-1 text-sm text-[#9fa4b8] mb-6">
-            <li>✉️ contact@vayonis.io</li>
-          </ul>
+          <a
+            href="mailto:contact@vayonis.io"
+            className="inline-flex items-center gap-2 text-sm text-[var(--vs-text-muted)] transition-colors hover:text-[var(--vs-text-white)]"
+          >
+            <Mail width="16" height="16" aria-hidden="true" />
+            contact@vayonis.io
+          </a>
         </div>
 
-        <div className="footer-col lg:col-span-1">
-          <h4 className="text-white font-bold text-sm uppercase tracking-wider mb-4">Plateforme</h4>
-          <ul className="footer-links space-y-2">
-            {["Calendrier Éditorial", "Analytics & KPIs IA", "Studio Copywriting IA", "Avis Clients"].map((item) => (
-              <li key={item}><Link href="#services" className="text-[#9fa4b8] text-sm hover:text-white transition-colors">{item}</Link></li>
+        <nav aria-label="Plateforme">
+          <h4 className="mb-4 text-sm font-bold uppercase tracking-wider text-[var(--vs-text-white)]">Plateforme</h4>
+          <ul className="space-y-2">
+            {platformLinks.map((item) => (
+              <li key={item.href + item.label}>
+                <Link href={item.href} className="text-sm text-[var(--vs-text-muted)] transition-colors hover:text-[var(--vs-text-white)]">
+                  {item.label}
+                </Link>
+              </li>
             ))}
           </ul>
-        </div>
+        </nav>
 
-        <div className="footer-col lg:col-span-1">
-          <h4 className="text-white font-bold text-sm uppercase tracking-wider mb-4">Liens Rapides</h4>
-          <ul className="footer-links space-y-2">
-            {["À Propos", "Études de Cas", "Notre Équipe", "Blog Social Media", "Contact & Support"].map((item, i) => (
-              <li key={i}><a href={`#${i === 0 ? "about" : i === 1 ? "projects" : i === 2 ? "team" : i === 3 ? "blog" : "contact"}`} className="text-[#9fa4b8] text-sm hover:text-white transition-colors">{item}</a></li>
+        <nav aria-label="Liens rapides">
+          <h4 className="mb-4 text-sm font-bold uppercase tracking-wider text-[var(--vs-text-white)]">Liens rapides</h4>
+          <ul className="space-y-2">
+            {quickLinks.map((item) => (
+              <li key={item.href + item.label}>
+                <Link href={item.href} className="text-sm text-[var(--vs-text-muted)] transition-colors hover:text-[var(--vs-text-white)]">
+                  {item.label}
+                </Link>
+              </li>
             ))}
           </ul>
-        </div>
-
-        <div className="footer-col lg:col-span-1">
-          <h4 className="text-white font-bold text-sm uppercase tracking-wider mb-4">Articles Récents</h4>
-          <div className="space-y-4">
-            {[
-              { date: "14 Nov 2026", title: "Algorithme Instagram : Guide des carrousels" },
-              { date: "09 Nov 2026", title: "Les KPIs indispensables pour vos clients" },
-            ].map((p, i) => (
-              <div key={i} className="footer-post flex items-start gap-3">
-                <div aria-hidden className="w-12 h-12 rounded-lg bg-gradient-to-br from-[#3b82f6]/50 via-[#212432] to-[#11131b] border border-white/10 flex-shrink-0" />
-                <div>
-                  <span className="text-xs text-[#9fa4b8] block">{p.date}</span>
-                  <Link href="#blog" className="text-sm text-[#9fa4b8] hover:text-white transition-colors">{p.title}</Link>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
+        </nav>
       </div>
 
-      <div className="accent-stripe h-[2px] bg-[#3b82f6]" />
-
-      <div className="footer-bottom py-6 border-t border-white/10">
-        <div className="container footer-bottom-inner px-6 max-w-[1140px] mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-xs text-[#6b7280]">Copyright © 2026 VAYONIS. Tous droits réservés.</p>
-          <div className="footer-legal flex flex-wrap gap-4">
-            {[
-              { label: "Confidentialité", href: "/politique-confidentialite" },
-              { label: "CGU", href: "/conditions-utilisation" },
-              { label: "Mentions légales", href: "/mentions-legales" },
-              { label: "Suppression des données", href: "/suppression-donnees" },
-              { label: "Cookies", href: "/cookies" },
-            ].map((item, i) => (
-              <span key={i} className="flex items-center gap-4">
-                <Link href={item.href} className="text-xs text-[#6b7280] hover:text-white transition-colors">{item.label}</Link>
-                {i < 4 ? <span className="text-xs text-[#6b7280]">·</span> : null}
-              </span>
+      <div className="border-t border-[var(--vs-border-subtle)]">
+        <div className="mx-auto flex max-w-[1140px] flex-col items-center justify-between gap-3 px-6 py-5 text-xs text-[var(--vs-text-muted)] sm:flex-row">
+          <p>© 2026 VAYONIS. Tous droits réservés.</p>
+          <nav aria-label="Informations légales" className="flex flex-wrap justify-center gap-x-5 gap-y-2">
+            {legalLinks.map((item) => (
+              <Link key={item.href} href={item.href} className="transition-colors hover:text-[var(--vs-text-white)]">
+                {item.label}
+              </Link>
             ))}
-          </div>
+          </nav>
         </div>
       </div>
     </footer>
