@@ -172,7 +172,8 @@ export default function DashboardPage() {
     [posts, postsState.status]
   )
 
-  const firstName = user.full_name?.trim().split(/\s+/)[0]
+  const firstName =
+    user.full_name?.trim().split(/\s+/)[0] || user.email?.split("@")[0] || ""
   const analytics = analyticsState.status === "ready" ? analyticsState.value : null
   const metricValue = (n: number | undefined): number | string | undefined =>
     analyticsState.status === "loading" ? undefined : (n ?? "—")
@@ -184,7 +185,7 @@ export default function DashboardPage() {
       </Suspense>
 
       <div className="flex flex-col gap-1">
-        <h1 className="text-3xl font-bold">Bonjour {firstName ? `${firstName}` : ""}</h1>
+        <h1 className="text-3xl font-bold">Bonjour {firstName}</h1>
         <p className="text-muted-foreground">Voici où en sont vos publications.</p>
       </div>
 
