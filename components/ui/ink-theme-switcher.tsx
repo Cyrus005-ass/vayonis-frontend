@@ -66,7 +66,7 @@ export function InkThemeSwitcher() {
     if (!canvas) return;
     let ctx: CanvasRenderingContext2D | null = null;
     try {
-      ctx = canvas.getContext("2d");
+      ctx = canvas.getContext("2d", { willReadFrequently: true });
     } catch {
       return;
     }
