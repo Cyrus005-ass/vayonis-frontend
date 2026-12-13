@@ -26,6 +26,20 @@ export class ApiError extends Error {
   }
 }
 
+const FR_DETAILS: Record<string, string> = {
+  "Post not found": "Publication introuvable.",
+  "Social account not found": "Compte social introuvable.",
+  "Post has no targets to publish to": "Ajoutez au moins un réseau avant de publier.",
+};
+
+export function friendlyMessage(status: number, detail?: string): string {
+  if (status === 401) return "Votre session a expiré. Reconnectez-vous.";
+  if (status === 403) return "Action non autorisée.";
+  if (status === 404) return "Élément introuvable.";
+  if (status === 405 || status >= 500) return "Le service est momentanément indisponible. Réessayez dans un instant.";
+  return FR_DETAILS[detail ?? ""] ?? "Une erreur est survenue. Réessayez.";
+}
+
 // ---------- Appel générique ----------
 async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
   const headers = new Headers(init.headers);
@@ -54,14 +68,15 @@ async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
   }
 
   if (!res.ok) {
-    let message = `Erreur ${res.status}`;
+    let detail: string | undefined;
     try {
       const data = await res.json();
-      if (typeof data?.detail === "string") message = data.detail;
+      if (typeof data?.detail === "string") detail = data.detail;
     } catch {
       /* corps vide ou non JSON */
     }
-    throw new ApiError(res.status, message);
+    console.warn(`[api] ${init.method ?? "GET"} ${path} -> ${res.status}`, detail ?? "");
+    throw new ApiError(res.status, friendlyMessage(res.status, detail));
   }
 
   return res.status === 204 ? (undefined as T) : ((await res.json()) as T);
