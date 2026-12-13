@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Logo } from "@/components/logo";
 import { InkThemeSwitcher } from "@/components/ui/ink-theme-switcher";
 import { auth } from "@/lib/api";
 
