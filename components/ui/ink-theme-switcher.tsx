@@ -27,15 +27,15 @@ function saveTheme(theme: Theme): void {
 
 export function InkThemeSwitcher() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const themeRef = useRef<Theme>("dark");
-  const [theme, setTheme] = useState<Theme>("dark");
+  const themeRef = useRef<Theme>("light");
+  const [theme, setTheme] = useState<Theme>("light");
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
     const root = document.documentElement;
     const preset = root.dataset.theme;
     const initial: Theme =
-      preset === "light" || preset === "dark" ? preset : (getStoredTheme() ?? "dark");
+      preset === "light" || preset === "dark" ? preset : (getStoredTheme() ?? "light");
     root.dataset.theme = initial;
     themeRef.current = initial;
     setTheme(initial);
